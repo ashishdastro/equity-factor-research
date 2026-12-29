@@ -3,6 +3,8 @@
 Do momentum, low volatility and short-term reversal predict US stock returns once survivorship bias, look-ahead bias,
 trading costs and multiple testing are handled?
 
+**[Read the research report (PDF)](report/factor_research_report.pdf)**
+
 **Status:** all tests are done. The dataset passes the [data audit](docs/data_audit.md) with stated limits. In the 2017 to
 2023 development period, [none of the three signals](docs/factor_results.md) is statistically distinguishable from zero, and the sample
 is too short to rule out effects of the usual size. [Portfolios built on them](docs/portfolio_results.md) did not beat an equal-weighted
@@ -32,6 +34,7 @@ python scripts/build_exits.py 2026-12-24
 | `src/efr/portfolio/` | Portfolio weights, cost model, daily backtest |
 | `src/efr/evaluation/` | Forward returns, significance tests, performance and attribution |
 | `src/efr/holdout.py` | Seals the holdout and logs access |
+| `scripts/build_report.py` | Rebuilds the report from `results/`; needs `pip install -e ".[report]"` |
 | `data/reference/` | Pinned membership data (MIT, see licence file) and identity review |
 
 Downloaded prices are not committed.
