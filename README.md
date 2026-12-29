@@ -5,7 +5,8 @@ trading costs and multiple testing are handled?
 
 **Status:** data and factor tests are done. The dataset passes the [data audit](docs/data_audit.md) with stated limits. In the 2017 to
 2023 development period, [none of the three signals](docs/factor_results.md) is statistically distinguishable from zero, and the sample
-is too short to rule out effects of the usual size. Portfolios, costs and the sealed holdout come next. Design choices are fixed in
+is too short to rule out effects of the usual size. [Portfolios built on them](docs/portfolio_results.md) did not beat an equal-weighted
+holding of all members after costs. Robustness tests and the sealed holdout come next. Design choices are fixed in
 [preregistration](docs/preregistration.md).
 
 ```bash
@@ -26,7 +27,8 @@ python scripts/build_exits.py 2026-12-24
 | `src/efr/data/audit.py` | Coverage and company-identity checks |
 | `src/efr/data/alpaca.py`, `panel.py` | Prices including delisted stocks; corrected returns; one id per company |
 | `src/efr/factors/` | The three signals |
-| `src/efr/evaluation/` | Forward returns, significance tests, deciles |
+| `src/efr/portfolio/` | Portfolio weights, cost model, daily backtest |
+| `src/efr/evaluation/` | Forward returns, significance tests, performance and attribution |
 | `src/efr/holdout.py` | Seals the holdout and logs access |
 | `data/reference/` | Pinned membership data (MIT, see licence file) and identity review |
 
