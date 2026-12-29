@@ -44,3 +44,4 @@ date,old_ticker,new_ticker,shares,children,cash,note
 2024-02-01,CDAY,DAY,1,,0,Renamed Dayforce
 2016-04-08,UA,UA,1,UA.C:1,0,Class C stock dividend
 2022-12-15,FBHS,FBIN,1,MBC:1,0,MasterBrand spin-off; parent renamed
+2026-06-29,HON,HON,0.5,HONA:0.5,0,Honeywell Aerospace spin-off with a 1-for-2 reverse split; found after the holdout was opened

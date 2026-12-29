@@ -3,11 +3,12 @@
 Do momentum, low volatility and short-term reversal predict US stock returns once survivorship bias, look-ahead bias,
 trading costs and multiple testing are handled?
 
-**Status:** data and factor tests are done. The dataset passes the [data audit](docs/data_audit.md) with stated limits. In the 2017 to
+**Status:** all tests are done. The dataset passes the [data audit](docs/data_audit.md) with stated limits. In the 2017 to
 2023 development period, [none of the three signals](docs/factor_results.md) is statistically distinguishable from zero, and the sample
 is too short to rule out effects of the usual size. [Portfolios built on them](docs/portfolio_results.md) did not beat an equal-weighted
 holding of all members after costs. That conclusion [holds across regimes, lookbacks and
-designs](docs/robustness_results.md). The sealed holdout comes next. Design choices are fixed in
+designs](docs/robustness_results.md). The [holdout test](docs/holdout_results.md) on 2024 to
+2026 data, run once, confirms it. Design choices are fixed in
 [preregistration](docs/preregistration.md).
 
 ```bash

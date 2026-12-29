@@ -2,6 +2,7 @@
 
 python scripts/run_holdout.py --rehearse          uses 2022-2023 development data and checks against known results
 python scripts/run_holdout.py --open "reason"     opens the sealed holdout and logs it; refuses to run twice
+python scripts/run_holdout.py --corrected "why"   same test after a documented data correction; saved separately and logged
 """
 import sys
 
@@ -71,9 +72,9 @@ def main():
               "| largest portfolio gap after month 1", (mine - paid.reindex(mine.index)).iloc[1:].abs().max())
         assert gap < 1e-10
         return
-    if len(sys.argv) != 3 or sys.argv[1] != "--open":
+    if len(sys.argv) != 3 or sys.argv[1] not in ("--open", "--corrected"):
         sys.exit(__doc__)
-    if LOG.exists():
+    if sys.argv[1] == "--open" and LOG.exists():
         sys.exit("The holdout has already been opened. See docs/holdout_access.log.")
     full = pd.read_parquet(PROCESSED / "prices_including_holdout_SEALED.parquet", columns=COLS)
     pd.testing.assert_frame_equal(development_only(full).reset_index(drop=True), dev.reset_index(drop=True))
@@ -82,7 +83,7 @@ def main():
     end = f"{p['date'].max():%Y-%m-%d}"
     b = fetch_bars(["SPY"], "all", "", end)["SPY"].set_index("date")["close"].pct_change()
     b = b[b.index > pd.Timestamp("2024-01-02")]
-    folder = ROOT / "results" / "holdout"
+    folder = ROOT / "results" / ("holdout" if sys.argv[1] == "--open" else "holdout_corrected")
     folder.mkdir(parents=True, exist_ok=True)
     for k, v in out.items():
         v.to_csv(folder / f"{k}.csv")
