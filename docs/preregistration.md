@@ -17,3 +17,10 @@ therefore mean too little data, not no effect.
 
 The holdout is untouched by this project, but these factors are widely studied and their recent performance is public.
 It guards against our own tuning, not against that prior knowledge.
+
+## Additions before any signal was computed (2026-12-29)
+
+- **Universe and prices:** S&P 500 members on the day, Alpaca prices from 2016, corrected as described in `data_audit.md`.
+- **Exits:** a failure returns -100% after its last close. Every other exit returns 0% after its last close, and the money waits in
+  cash until the next rebalance. Results will also be shown with failures at -50%, because -100% flatters short positions.
+- **Signals use the return column `ret`**, never the vendor's adjusted close.

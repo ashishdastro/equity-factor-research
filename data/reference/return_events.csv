@@ -1,0 +1,46 @@
+date,old_ticker,new_ticker,shares,children,cash,note
+2016-05-16,WRK,WRK,1,NGVT:0.166667,0,Ingevity spin-off
+2016-07-05,DHR,DHR,1,FTV:0.5,0,Fortive spin-off
+2016-10-31,JCI,JCI,1,ADNT:0.1,0,Adient spin-off
+2016-11-01,AA,ARNC,1,AA:0.333333,0,Alcoa Corporation spin-off; parent renamed Arconic
+2016-11-01,HCP,HCP,1,QCP:0.2,0,Quality Care Properties spin-off
+2016-11-10,CAG,CAG,1,LW:0.333333,0,Lamb Weston spin-off
+2016-12-07,UA,UAA,1,,0,Symbol change of Class A
+2016-12-07,UA.C,UA,1,,0,Symbol change of Class C
+2017-01-03,XRX,XRX,1,CNDT:0.2,0,Conduent spin-off
+2017-02-02,BIIB,BIIB,1,BIVV:0.5,0,Bioverativ spin-off
+2017-04-03,HPE,HPE,1,DXC:0.085904,0,Enterprise Services spin-off into DXC
+2017-06-01,TGNA,TGNA,1,CARS:0.333333,0,Cars.com spin-off
+2017-07-05,BHI,BHGE,1,,17.50,Combination with GE Oil & Gas; special dividend of 17.50
+2017-07-18,VNO,VNO,1,JBGS:0.5,0,JBG Smith spin-off
+2017-08-07,MET,MET,1,BHF:0.090909,0,Brighthouse spin-off
+2017-09-01,HPE,HPE,1,MFGP:0.137326,0,Software spin-off into Micro Focus
+2017-12-05,DLPH,APTV,1,DLPH:0.333333,0,Delphi Technologies spin-off; parent renamed Aptiv
+2018-05-01,PNR,PNR,1,NVT:1,0,nVent spin-off
+2018-05-09,DOV,DOV,1,APY:0.5,0,Apergy spin-off
+2018-06-01,DXC,DXC,1,PRSP:0.5,0,Perspecta spin-off
+2018-06-01,WYN,WYN,1,WH:1,0,Wyndham Hotels spin-off
+2018-10-01,HON,HON,1,GTX:0.1,0,Garrett spin-off
+2018-10-29,HON,HON,1,REZI:0.166667,0,Resideo spin-off
+2018-11-13,EQT,EQT,1,ETRN:0.8,0,Equitrans spin-off
+2019-02-25,GE,GE,1,WAB:0.005371,0,Wabtec distribution
+2019-03-04,FMC,FMC,1,LTHM:0.935301,0,Livent spin-off
+2019-03-19,FOXA,TFCFA,0.736817,FOXA:0.333333,0,Fox Corporation distribution before the Disney merger
+2019-03-19,FOX,TFCF,0.736817,FOX:0.333333,0,Fox Corporation distribution before the Disney merger
+2019-04-02,DWDP,DWDP,1,DOW:0.333333,0,Dow spin-off
+2019-05-23,VFC,VFC,1,KTB:0.142857,0,Kontoor spin-off
+2019-06-03,DWDP,DD,0.333333,CTVA:0.333333,0,Corteva spin-off and 1-for-3 reverse split
+2019-06-11,BMS,AMCR,5.1,,0,Merger into Amcor at 5.1 shares
+2020-03-02,IR,IR,1,IR:0.8824,0,Industrial segment merged into Gardner Denver; parent renamed Trane
+2020-04-01,ARNC,HWM,1,ARNC:0.25,0,New Arconic spin-off; parent renamed Howmet
+2020-04-03,UTX,RTX,1,CARR:1;OTIS:0.5,0,Carrier and Otis spin-offs
+2020-10-09,FTV,FTV,1,VNT:0.4,0,Vontier spin-off
+2020-11-03,AIV,AIV,1,,8.20,Special dividend of 8.20 paid mostly in stock; reverse split applied separately
+2020-11-17,PFE,PFE,1,VTRS:0.124079,0,Upjohn spin-off into Viatris
+2020-11-17,MYL,VTRS,1,,0,Mylan became Viatris one for one
+2021-06-03,MRK,MRK,1,OGN:0.1,0,Organon spin-off
+2021-08-03,LB,BBWI,1,VSCO:0.333333,0,Victoria's Secret spin-off; parent renamed Bath & Body Works
+2021-11-04,IBM,IBM,1,KD:0.2,0,Kyndryl spin-off
+2024-02-01,CDAY,DAY,1,,0,Renamed Dayforce
+2016-04-08,UA,UA,1,UA.C:1,0,Class C stock dividend
+2022-12-15,FBHS,FBIN,1,MBC:1,0,MasterBrand spin-off; parent renamed

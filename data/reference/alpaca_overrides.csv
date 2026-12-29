@@ -1,0 +1,15 @@
+ticker,company,start_date,end_date,symbol,asof,note
+IR,Ingersoll-Rand (now Trane Technologies),2016-01-01,2020-03-03,TT,,Ingersoll-Rand became Trane in March 2020 and its history is under TT
+IR,Ingersoll Rand (formerly Gardner Denver),2020-03-03,,IR,,Gardner Denver took the IR symbol
+FOX,Twenty-First Century Fox (Class B),2016-01-01,2019-03-19,FOX,2019-03-15,Company acquired by Disney; symbol passed to Fox Corporation
+FOX,Fox Corporation (Class B),2019-03-19,,FOX,-,New company
+FOXA,Twenty-First Century Fox (Class A),2016-01-01,2019-03-19,FOXA,2019-03-15,Company acquired by Disney; symbol passed to Fox Corporation
+FOXA,Fox Corporation (Class A),2019-03-19,,FOXA,-,New company
+FTI,FMC Technologies,2016-01-01,2017-01-17,FTI,-,Merged into TechnipFMC; symbol mapping starts at the merger
+FTI,TechnipFMC,2017-01-17,2021-02-12,FTI,2021-02-11,Successor company
+AA,Alcoa Inc.,2016-01-01,2016-11-01,AA,-,Mapping starts a new history at the spin-off
+DLPH,Delphi Automotive,2016-01-01,2017-12-05,DLPH,-,Mapping starts a new history at the spin-off
+UA,Under Armour (Class A),2016-01-01,2016-12-07,UA,-,Class A traded as UA until December 2016; the mapping swaps the two classes
+UAA,Under Armour (Class A),2016-12-07,2022-06-21,UAA,-,Class A after the symbol change
+UA.C,Under Armour (Class C),2016-04-08,2016-12-07,UA.C,-,Class C before the symbol change
+UA,Under Armour (Class C),2016-12-07,2022-06-21,UA,-,Class C after the symbol change

@@ -2,9 +2,40 @@
 
 Date: 2026-12-29. Coverage only; no signal or strategy return was computed.
 
-## Finding
+## Verdict
 
-Yahoo Finance is rejected as the main price source. It lacks 20.5% of S&P 500 member-days in 2016, 38.5% in 2008 and
+**Pass, for S&P 500 members from 2016 on, with the limits listed at the end.** Prices come from Alpaca, joined to
+point-in-time membership, with the vendor's returns corrected on corporate-event days. Yahoo fails and is used only as a check.
+
+## Alpaca results (data to 2026-12-24)
+
+| Check | Result |
+|---|---|
+| Member-days priced | at least 99.98% in every year, 2016 to 2026 |
+| Longest gaps | a few final days before some takeovers, listed by the audit script |
+| Right company | closes equal what traded under the ticker that day, except 9 days in January 2016 for `CB` (ACE took over the symbol) and one for `IR` |
+| Duplicate or impossible bars | none; one bad closing price found and replaced (`JWN`, 2018-03-26) |
+| Index members whose prices stop | 103: 3 failures (SVB, Signature, First Republic) and 100 acquisitions, conversions or symbol cut-offs |
+| Cash deals in development with vendor terms | 8 of 8 last closes within 1% of the deal price |
+
+### The vendor's adjusted prices were wrong on event days
+
+Taken as given, Alpaca's adjusted series shows TEGNA losing 78% on the day it spun off Cars.com, and DuPont gaining 149% on the
+day it spun off Corteva. Some spin-offs were counted twice and many were ignored. We recomputed returns for listed
+spin-offs, share conversions and split ticker histories from raw prices:
+
+`(shares held * close + value of shares or cash received) / previous close - 1`
+
+In the development period, 35 of 61 logged events moved by more than 2 percentage points. Events are in
+`data/reference/return_events.csv`, and spin-offs in Alpaca's own list are added automatically. The same rule was applied to the
+holdout, where 7 events changed; those returns were not looked at.
+
+After this, about 0.03% of development daily returns still differ from Yahoo's by more than 2 points, mostly on volatile days in
+March 2020 when the two sources record different closing prices.
+
+## Yahoo results
+
+Yahoo Finance is rejected as the main price source. It lacks 20.7% of S&P 500 member-days in 2016, 38.5% in 2008 and
 62.7% in 1996, and the gaps are the companies that left the market. Of 102 index spells that ended in an
 acquisition since 2016, Yahoo covers 2.
 
@@ -14,9 +45,9 @@ acquisition since 2016, Yahoo covers 2.
 | 2000 | 46.2% |
 | 2008 | 61.5% |
 | 2012 | 69.6% |
-| 2016 | 79.5% |
-| 2020 | 89.6% |
-| 2023 | 94.2% |
+| 2016 | 79.3% |
+| 2020 | 89.4% |
+| 2023 | 94.0% |
 | 2026 | 98.3% |
 
 Full table: run `python scripts/audit_yahoo.py`.
@@ -25,7 +56,7 @@ Full table: run `python scripts/audit_yahoo.py`.
 
 1. **Missing companies.** Lehman Brothers, SVB, Signature Bank, First Republic and the pre-2009 General Motors have no usable
    history. Five companies acquired between August and December 2026 already have only one priced day each.
-2. **Reused symbols.** 42 spells return prices for a different or unverified company. Asking for `WM` in 2007, when it was
+2. **Reused symbols.** 43 spells return prices for a different or unverified company. Asking for `WM` in 2007, when it was
    Washington Mutual, returns Waste Management. Counting any price as coverage would hide this. Each doubtful case
    is listed in `data/reference/yahoo_identity_review.csv`; unresolved cases are treated as unusable.
 
@@ -44,14 +75,11 @@ Three tickers pass from one company to another inside a single interval and must
 `FOXA` (Twenty-First Century Fox, then Fox Corporation, March 2019) and `IR` (Ingersoll-Rand, then the former Gardner Denver,
 March 2020).
 
-## Proposed source
+## Source
 
-Alpaca's free plan: daily US data [since 2016](https://docs.alpaca.markets/us/docs/about-market-data-api). An independent
-project, [sp500-survivorship-free-data](https://github.com/Ade-omole/sp500-survivorship-free-data), reports at least 95% of
-trading days for nearly every spell since 2016, delisted companies included. That is its author's claim. We must reproduce
-it with this audit before any factor work.
-
-CRSP through WRDS remains better: longer history and recorded delisting returns.
+Alpaca's free plan: daily US data [since 2016](https://docs.alpaca.markets/us/docs/about-market-data-api). The method of asking for
+each ticker "as of" a past date follows [sp500-survivorship-free-data](https://github.com/Ade-omole/sp500-survivorship-free-data);
+the code and the event corrections here are our own. CRSP would still be better: longer history and recorded delisting returns.
 
 ## Acceptance test for any price source
 
@@ -62,6 +90,11 @@ CRSP through WRDS remains better: longer history and recorded delisting returns.
 
 ## Known limits
 
+- Spin-off ratios before 2020 were entered by hand and checked by whether the resulting return is plausible and, where possible,
+  against Yahoo. They have not been checked against company filings.
+- Departed companies have no second price source. An unlisted event for one of them could still be wrong.
+- Four spin-offs or warrant issues have no first-day price for the new security, so the vendor's return is kept.
+- `UA` and `UAA` stop at their 2022 index exit; positions are closed at that day's price.
 - The S&P 500 is large companies chosen by a committee. Results will not describe small stocks.
 - Data from 2016 covers few market regimes and no 2008-style crisis.
 - Free data has no point-in-time sector history.
