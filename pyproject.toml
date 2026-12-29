@@ -7,7 +7,7 @@ name = "efr"
 version = "0.1.0"
 description = "Cross-sectional equity factor research on point-in-time US data"
 requires-python = ">=3.11"
-dependencies = ["pandas>=2.2", "numpy", "scipy", "statsmodels", "scikit-learn", "pyarrow", "requests", "matplotlib"]
+dependencies = ["pandas>=2.2", "numpy", "scipy", "statsmodels", "scikit-learn", "pyarrow", "requests", "lxml", "matplotlib"]
 
 [project.optional-dependencies]
 dev = ["pytest"]

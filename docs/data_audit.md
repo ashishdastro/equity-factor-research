@@ -34,7 +34,15 @@ Full table: run `python scripts/audit_yahoo.py`.
 S&P 500 membership from [fja05680/sp500](https://github.com/fja05680/sp500) (MIT), commit `6dbde3d1`. It is an individual's
 reconstruction, not an official S&P record. Its author says 689 changes before 2013 have dates that no announcement confirms.
 Our tests confirm that its two files agree on every change date and check known events (Lehman, Tesla, SVB, Facebook/Meta).
-It has not yet been checked against an independent source.
+
+Checked against Wikipedia on 2026-12-29 (`scripts/check_membership_wikipedia.py`): today's 503 members match exactly. Since
+2016, 217 of 233 additions and 218 of 234 removals match to the day, and 6 of each differ by a week or less. The other 10 of
+each mostly come from ticker changes and mergers, which the two sources record differently. This is a consistency check, not
+independent proof, because the source itself starts from Wikipedia for changes since 2019.
+
+Three tickers pass from one company to another inside a single interval and must be split before prices are joined: `FOX` and
+`FOXA` (Twenty-First Century Fox, then Fox Corporation, March 2019) and `IR` (Ingersoll-Rand, then the former Gardner Denver,
+March 2020).
 
 ## Proposed source
 
