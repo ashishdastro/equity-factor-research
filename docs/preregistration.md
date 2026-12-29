@@ -93,3 +93,40 @@ but it is weighted by company size, so beating or trailing it mixes signal and s
 **Descriptive:** Sharpe ratio, volatility, drawdown, turnover, market beta, regression on Ken French's market, size, value, momentum and
 short-term reversal factors, and sector weights. Sectors are today's labels for companies still in the index, because free
 point-in-time sectors were not available; the share of weight covered is reported.
+
+## Robustness, fixed before any of it was run (2026-12-29)
+
+The main factor and portfolio results had been seen: nothing was significant. These checks ask whether that conclusion depends on
+regime, lookback or design. They are not a search for a winner, and none of them changes what the holdout will test.
+
+**A. Regimes (8 tests).** Each month is classified on the signal date with past data only:
+
+- *Volatility:* SPY's 63-day volatility above or below its median over all earlier days.
+- *Trend:* SPY's total-return index above or below its 200-day average.
+
+For the three signals and the combination: difference in mean IC between the two states. IC by episode (2017-2019, 2020, 2021, 2022,
+2023) is descriptive.
+
+**B. Lookbacks (8 tests).** Mean IC of momentum over 3, 6 and 9 months skipping the latest, and 12 months without skipping; volatility over 63
+and 126 days; reversal over 5 and 10 trading days.
+
+**C. Portfolio designs (12 tests).** For the three signals and the combination, after base costs:
+
+- long-short quintiles instead of deciles;
+- long-short deciles with each side scaled to a market beta of one, using trailing 252-day betas, scaling limited to between 0.5 and 2;
+- long-only with a buffer: a stock enters in the top 10% and stays until it leaves the top 30%, measured against the universe.
+
+**D. Walk-forward (3 tests).** From the 25th month on, each month uses only ICs or returns already realized:
+
+- *Pick the winner:* the variant with the highest average past IC, among the 3 base signals and 8 alternatives.
+- *IC-weighted combination:* the three z-scores weighted by past average IC, negatives set to zero; equal weights if all are negative.
+- *Ridge regression:* next-month return rank on the three z-scores, penalty chosen by 5-fold cross-validation in time order on past data.
+
+Each is scored by mean IC in the following month. The equal-weighted combination over the same months is shown for comparison.
+
+**Corrections.** Benjamini-Hochberg across all 31 tests. In addition, a reality check asks whether the best variant is better than the best
+of as many useless ones: the largest t-statistic across the 12 IC variants (3 base, 8 alternatives, 1 combination) against 5,000 stationary
+bootstrap samples with an average block of 3 months, one-sided.
+
+**Holdout test, fixed now.** One run, 2024-01-01 to 2026-12-24, on the original specification only: mean IC for the three signals (Holm) as
+primary; the combination and the 8 equal-weighted portfolios as secondary. It will be opened once, whatever the results here.

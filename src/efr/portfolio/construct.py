@@ -19,3 +19,20 @@ def decile_weights(score: pd.Series, long_short: bool, vol: pd.Series | None = N
         low = raw[b == 1]
         w = pd.concat([w, -low / low.sum()])
     return w
+
+
+def beta_scaled(weights: pd.Series, beta: pd.Series, low: float = 0.5, high: float = 2.0) -> pd.Series:
+    """Scale the long and the short side so that each has an estimated market beta of one, within limits."""
+    out = weights.copy()
+    for side in (weights > 0, weights < 0):
+        w = weights[side]
+        b = (w.abs() * beta.reindex(w.index).fillna(1.0)).sum() / w.abs().sum()
+        out[side] = w * min(max(1 / b if b > 0 else high, low), high)
+    return out
+
+
+def buffered(score: pd.Series, held: set, enter: float = 0.10, stay: float = 0.30) -> pd.Series:
+    """Equal weights on stocks in the top `enter` share, plus those already held that remain in the top `stay` share."""
+    top = score.rank(ascending=False, method="first") / len(score)
+    keep = top.index[(top <= enter) | ((top <= stay) & top.index.isin(held))]
+    return pd.Series(1 / len(keep), keep)
