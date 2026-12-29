@@ -52,9 +52,9 @@ def main():
     tests = {}
     vol = spy.rolling(63).std()
     level = (1 + spy.fillna(0)).cumprod()
-    calm = {d: vol[d] > vol[:d].iloc[:-1].median() for d in days}
+    stormy = {d: vol[d] > vol[:d].iloc[:-1].median() for d in days}
     up = {d: level[d] > level[:d].tail(200).mean() for d in days}
-    regime = pd.DataFrame({"high volatility": calm, "uptrend": up})
+    regime = pd.DataFrame({"high volatility": stormy, "uptrend": up})
     detail = {}
     for s in regime:
         for k in NAMES:

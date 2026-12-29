@@ -1,0 +1,13 @@
+,annual_turnover
+momentum: quintile long-short,6.571747831831902
+momentum: beta-scaled long-short,7.556231549875254
+momentum: buffered long-only,1.9174936948160122
+low_volatility: quintile long-short,2.9351151992091418
+low_volatility: beta-scaled long-short,4.163291309295505
+low_volatility: buffered long-only,0.6641551464939233
+reversal: quintile long-short,19.424080431983914
+reversal: beta-scaled long-short,20.39203832199292
+reversal: buffered long-only,8.472831738627953
+combination: quintile long-short,13.529352671447526
+combination: beta-scaled long-short,18.57166505653203
+combination: buffered long-only,4.735584482388399
