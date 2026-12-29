@@ -14,7 +14,7 @@ point-in-time membership, with the vendor's returns corrected on corporate-event
 | Member-days priced | at least 99.98% in every year, 2016 to 2026 |
 | Longest gaps | a few final days before some takeovers, listed by the audit script |
 | Right company | closes equal what traded under the ticker that day, except 9 days in January 2016 for `CB` (ACE took over the symbol) and one for `IR` |
-| Duplicate or impossible bars | none; one bad closing price found and replaced (`JWN`, 2018-03-26) |
+| Duplicate or impossible bars | no impossible bars; single-day closing errors were found later and corrected, see below |
 | Index members whose prices stop | 103: 3 failures (SVB, Signature, First Republic) and 100 acquisitions, conversions or symbol cut-offs |
 | Cash deals in development with vendor terms | 8 of 8 last closes within 1% of the deal price |
 
@@ -26,12 +26,24 @@ spin-offs, share conversions and split ticker histories from raw prices:
 
 `(shares held * close + value of shares or cash received) / previous close - 1`
 
-In the development period, 35 of 61 logged events moved by more than 2 percentage points. Events are in
+In the development period, 46 of 69 repriced events moved by more than 2 percentage points. Events are in
 `data/reference/return_events.csv`, and spin-offs in Alpaca's own list are added automatically. The same rule was applied to the
 holdout, where 7 events changed; those returns were not looked at.
 
-After this, about 0.03% of development daily returns still differ from Yahoo's by more than 2 points, mostly on volatile days in
-March 2020 when the two sources record different closing prices.
+### Errors found later by an independent dataset
+
+On 2026-12-29 the panel was compared with [sp500-data](https://github.com/Johnbrick123/sp500-data) on 1.39 million shared member-days. 331 returns differed by
+more than 2 percentage points, and the errors were mostly ours:
+
+- **Three missed spin-offs:** Yum China (YUM shown at -29.7%, correct +0.7%), Citrix GoTo (-21.9%, correct -1.8%) and Starwood Vistana (-8.4%, correct -0.7%).
+- **Wrong dividends:** some missed, some counted twice, one booked that was not paid.
+- **Closes off for one day**, about 290 of them large, nearly all from 9 to 19 March 2020. For Carnival on 12 March, Alpaca gives -15% and two other vendors -31%.
+
+The [correction](preregistration.md) was fixed before any rerun: 13 reviewed events, 19 reviewed closes, and Yahoo's return wherever it covers the same company and differs by more than
+0.5 points. Seven returns still differ by more than 2 points from the independent dataset. In most of them that dataset uses a different company's history
+(Tyco for Johnson Controls, Smurfit for WestRock).
+
+**Effect on results: none of substance.** No development IC average moved by as much as 0.001, and no test changed its verdict.
 
 ## Yahoo results
 
@@ -92,7 +104,7 @@ the code and the event corrections here are our own. CRSP would still be better:
 
 - Spin-off ratios before 2020 were entered by hand and checked by whether the resulting return is plausible and, where possible,
   against Yahoo. They have not been checked against company filings.
-- Departed companies have no second price source. An unlisted event for one of them could still be wrong.
+- Departed companies now have a second price source for returns that differ by more than 2 points, but smaller errors could remain.
 - Four spin-offs or warrant issues have no first-day price for the new security, so the vendor's return is kept.
 - `UA` and `UAA` stop at their 2022 index exit; positions are closed at that day's price.
 - The S&P 500 is large companies chosen by a committee. Results will not describe small stocks.

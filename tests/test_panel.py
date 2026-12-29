@@ -56,3 +56,13 @@ def test_overrides_replace_only_overlapping_spells():
     p = request_plan(load_intervals())
     assert (p["ticker"] == "IR").sum() == 2
     assert not p.duplicated(["ticker", "start_date"]).any()
+
+
+def test_second_source_replaces_only_large_unreviewed_gaps():
+    from efr.data.panel import use_second_source
+    d = pd.to_datetime(["2020-03-12", "2020-03-13", "2020-03-16"])
+    p = pd.DataFrame({"ticker": "X", "date": d, "ret": [-0.15, 0.10, 0.02]})
+    other = pd.DataFrame({"ticker": "X", "date": d, "other_ret": [-0.31, 0.101, 0.05]})
+    out, log = use_second_source(p, other, {("X", d[2])})
+    assert out["ret"].tolist() == [-0.31, 0.10, 0.02]
+    assert len(log) == 1

@@ -16,9 +16,10 @@ ALL = SIG | {"combination": "Combination"}
 minus = lambda s: s.replace("-", "\u2212")
 pc = lambda x, d=1: minus(f"{100 * x:.{d}f}%")
 spc = lambda x, d=2: minus(f"{100 * x:+.{d}f}%").replace("\u22120.0%", "0.0%")
-n3 = lambda x: minus(f"{x:+.3f}")
+n3 = lambda x: "0.000" if abs(x) < 0.0005 else minus(f"{x:+.3f}")
 n2 = lambda x: minus(f"{x:.2f}")
-honeywell = (rd("holdout/primary")["mean"] - hp["mean"]).abs().max()
+lp, ls, lr, lst, pool = (rd(f"long_history/{x}") for x in ("french_primary", "french_secondary", "french_regimes", "stocks_primary", "pooled_ic"))
+correction = (rd("holdout/primary")["mean"] - hp["mean"]).abs().max()
 power = {k: 2.84 * abs(fp.loc[k, "mean"] / fp.loc[k, "t"]) for k in SIG}
 
 
@@ -55,6 +56,12 @@ t_port = table(["Portfolio", "Return", "Volatility", "Worst fall", "Turnover", "
                "Table 3. Equal-weighted top-decile portfolios after costs, per year. The t-statistics test the monthly gap to all members (long-only) or the "
                "monthly return (long-short). Columns are for 2017 to 2023 unless marked.")
 g = lambda k, s: cost.loc[f"{k} | {s} | equal"]
+t_long = table(["Top minus bottom fifth, a month", "Momentum", "Low volatility", "Reversal"],
+               [["<b>July 1963 to January 2017</b> (primary)", *(f"{spc(lp['mean'][k])} ({n2(lp.t[k])})" for k in SIG)],
+                *[[lab, *(f"{spc(ls['mean'][f'{key}: {k}'])} ({n2(ls.t[f'{key}: {k}'])})" for k in SIG)] for key, lab in
+                  (("market-adjusted", "Adjusted for market risk"), ("after costs", "After estimated costs"), ("after publication", "Since publication, to January 2017"),
+                   ("2017 to 2026", "February 2017 to October 2026"))]],
+               "Table 5. Spreads in the largest US stocks, value weighted, from Ken French's published portfolios; t-statistics in brackets. Before costs unless stated.")
 t_cost = table(["Portfolio", "No trading cost", "5 bp", "10 bp (base)", "20 bp", "Break-even"],
                [[f"{n}, {'long-only gap' if s == 'long_only' else 'long-short'}", *(spc(g(k, s)[c], 1) for c in ("0 bps", "5 bps", "base", "20 bps")), f"{g(k, s).break_even_bps:.1f} bp"]
                 for k, n in (("reversal", "Monthly reversal"), ("reversal_weekly", "Weekly reversal")) for s in ("long_only", "long_short")],
@@ -85,14 +92,15 @@ Code, data audit and full results: <a href="https://github.com/ashishdastro/equi
 
 <div class="box"><h3 style="margin-top:0">Summary</h3>
 <p><b>None of the three signals reliably predicted returns, alone or combined, and no portfolio built on them reliably beat simply holding every
-index member after costs.</b> This held in the 2017 to 2023 development period, across 31 robustness checks, and in a single test on unseen data from
+index member after costs, from 2017 to 2026.</b> This held in the 2017 to 2023 development period, across 31 robustness checks, and in a single test on unseen data from
 2024 to 2026.</p>
 <ul><li><b>Size of the effects.</b> Average monthly rank correlations with the next month's return were {n3(fp['mean'].momentum)} for momentum,
 {n3(fp['mean'].low_volatility)} for low volatility and {n3(fp['mean'].reversal)} for reversal in development, and {n3(hp['mean'].momentum)},
 {n3(hp['mean'].low_volatility)} and {n3(hp['mean'].reversal)} in the holdout. None is statistically significant.</li>
-<li><b>What this does not show.</b> The sample is too short to rule out modest real effects. The result is a lack of evidence, not proof of absence.</li>
-<li><b>Data mattered more than modelling.</b> Yahoo Finance lacked prices for about a fifth of the 2016 index, and the replacement source had wrong
-adjusted returns around many spin-offs.</li></ul></div>
+<li><b>A longer history favours momentum.</b> In published portfolios of large US stocks from July 1963 to January 2017, momentum earned {pc(lp['mean'].momentum, 2)} a month before
+costs (corrected p = {lp.p_holm.momentum:.3f}). The evidence is no longer significant after estimated costs, or since publication.</li>
+<li><b>What this does not show.</b> The 2017 to 2026 sample is too short to rule out modest effects. It is a lack of evidence, not proof of absence.</li>
+<li><b>Data mattered more than modelling.</b> Yahoo Finance lacked prices for about a fifth of the 2016 index, and the replacement source had wrong returns around many spin-offs.</li></ul></div>
 
 <h2>1. Question</h2>
 <p>Momentum, low volatility and short-term reversal are among the most studied patterns in stock returns. Many backtests of them are flattered by three
@@ -114,8 +122,8 @@ membership periods since 2016 that ended in an acquisition, Yahoo covered 2. It 
 Signature Bank and First Republic are booked as total losses.</p>
 <h3>Corporate events</h3>
 <p>Alpaca's adjusted prices were wrong around many spin-offs. They showed TEGNA falling 78% on the day it spun off Cars.com. Returns on these days were
-recomputed from raw prices as the value of everything a shareholder then held, divided by the previous close. In development, 35 of 61 logged events moved by
-more than two percentage points.</p>
+recomputed from raw prices as the value of everything a shareholder then held, divided by the previous close. In development, 46 of 69 repriced events moved by
+more than two percentage points. A later comparison with an independent dataset found further errors, described in section 8.</p>
 
 <h2>3. Method</h2>
 <table class="words"><caption>Table 1. Signals, measured at each month-end. Higher always means a higher expected return.</caption>
@@ -177,28 +185,45 @@ portfolio designs change nothing. A bootstrap reality check (White, 2000) asks w
 {fig("regimes", "Figure 3. Mean IC by market state, classified using past data only. Volatile means above-median 63-day volatility; rising means above the 200-day average.", 95)}
 <p>Reversal predicted better in volatile or falling markets, and momentum in calm ones. This fits theory: when investors must sell, prices overshoot and rebound, which rewards those who provide
 liquidity (Nagel, 2012) and hurts momentum (Daniel and Moskowitz, 2016). Three of the eight comparisons have unadjusted p-values below 0.05, but none survives correction, and only
-{int(reg.months.iloc[0] - reg.loc['momentum: uptrend', 'months_true'])} months were in a falling market. It is a hypothesis for a longer sample, not a finding.</p>
+{int(reg.months.iloc[0] - reg.loc['momentum: uptrend', 'months_true'])} months were in a falling market. Section 7 tests the pattern on earlier data.</p>
 <h3>Combining signals without overfitting</h3>
 {fig("walk_forward", "Figure 4. Walk-forward IC when each month's choice uses only earlier months.", 74)}
 <p>Every method that learned from past results did worse than fixed equal weights. Picking the past winner did worst, at {n3(wf['pick the winner'].mean())}. With signals this weak, past performance is mostly noise,
 and fitting to it adds error.</p>
 
-<h2>7. What did not work, and what was corrected</h2>
-<ul><li><b>Failed hypotheses.</b> All three signals, their combination, volatility weighting, weekly reversal, beta scaling, turnover buffers and learned weights.</li>
-<li><b>A data error found after the holdout was opened.</b> Honeywell showed a 45.5% gain on 29 June 2026 because the code missed a share combination on the day of its aerospace
-spin-off. The correct return is {minus('-3.5%')}. The same test was rerun, the largest change in a primary IC was {honeywell:.4f}, and both runs are published. This report uses the corrected one.</li></ul>
+<h2>7. Does a longer history change the answer?</h2>
+<p><b>For momentum, yes.</b> Ken French publishes portfolios built from the CRSP database that reach back decades. They were tested with rules fixed in advance on July 1963 to January
+2017, before this study's main sample. Momentum passes the correction for three tests. Low volatility and reversal do not.</p>
+{t_long}
+{fig("long_history", "Figure 5. Running total of monthly spreads, before costs.", 92)}
+<ul><li><b>The effect may have weakened.</b> Momentum's spread was {pc(ls['mean']['after publication: momentum'], 2)} a month from April 1993 to January 2017, too noisy to separate from zero.
+Costs use this study's turnover and 0.10% a trade; real costs in earlier decades were much higher.</li>
+<li><b>The regime pattern was not confirmed.</b> All three differences have the expected sign over 643 months, but the smallest corrected p-value is {lr.p_holm.min():.2f}.</li>
+<li><b>Individual stocks agree with the main result.</b> For S&amp;P 500 members from 2010 to 2016, the ICs were {n3(lst['mean'].momentum)}, {n3(lst['mean'].low_volatility)} and
+{n3(lst['mean'].reversal)} for momentum, low volatility and reversal, none significant. Over all 204 months to 2026, momentum's IC is {n3(pool['mean'].momentum)} (t = {pool.t.momentum:.2f}).</li>
+<li><b>This is not an unseen test.</b> The effects were discovered on data from these years, which favours them.</li></ul>
 
-<h2>8. Limits</h2>
-<ul><li><b>Short history.</b> Free data with delisted stocks starts in 2016, so there is no 2008-style crisis. Ten years of data cannot settle whether these effects exist.</li>
+<h2>8. What did not work, and what was corrected</h2>
+<ul><li><b>Failed hypotheses, 2017 to 2026.</b> All three signals, their combination, volatility weighting, weekly reversal, beta scaling, turnover buffers and learned weights.</li>
+<li><b>A data error found after the holdout was opened.</b> Honeywell showed a 45.5% gain on 29 June 2026 because the code missed a share combination on the day of its aerospace
+spin-off. The correct return is {minus('-3.5%')}. </li>
+<li><b>More errors found by an independent dataset.</b> A comparison on 1.39 million returns exposed three missed spin-offs (Yum China, Citrix GoTo, Starwood Vistana), several wrong
+dividends, and closes that were off for a day, mostly in March 2020. A correction rule was written down, 652 returns were changed, and every test was rerun unchanged. No conclusion
+changed. In the holdout, the largest change in a primary IC against the first run is {correction:.4f}. The first holdout run is also published.</li></ul>
+
+<h2>9. Limits</h2>
+<ul><li><b>Short history for individual stocks.</b> The main data starts in 2016. The 2010 to 2016 extension lacks up to 4.7% of member-days a year, mostly companies that later left the
+index, so some survivorship bias remains there. The portfolios from 1963 cover the largest fifth of US stocks, not the S&amp;P 500.</li>
+<li><b>Data left out.</b> A public dataset with S&amp;P 500 prices from 1970 was not used for its early years, because those prices are copied from CRSP, which requires permission.</li>
 <li><b>Large US companies only.</b> These effects are often reported to be stronger in smaller stocks, which are also costlier to trade.</li>
-<li><b>Hand-entered events.</b> Older spin-off terms were checked for plausibility and against Yahoo where possible, not against filings. Departed companies mostly have no second price source.</li>
+<li><b>Hand-entered events.</b> Older spin-off terms were checked for plausibility and against other price sources, mostly not against filings.</li>
 <li><b>Assumed costs.</b> They do not vary by stock or market stress, and shorts are assumed always available.</li>
 <li><b>Prior knowledge.</b> The holdout was unseen by this project, but these signals are famous and their recent performance is public.</li></ul>
 
-<h2>9. Conclusion</h2>
-<p>In the S&amp;P 500 from 2017 to 2026, simple versions of momentum, low volatility and reversal gave no reliable edge after costs. The most useful next step is a longer sample:
-the same code and tests could be run on CRSP data, which reaches back decades and records delisting returns. The regime pattern is the first
-hypothesis to test there.</p>
+<h2>10. Conclusion</h2>
+<p>In the S&amp;P 500 from 2017 to 2026, simple versions of momentum, low volatility and reversal gave no reliable edge after costs. Momentum has real support in the longer record, but
+not enough to show that it survives costs or its own publication. The most useful next step is licensed CRSP data, which would allow the same stock-level tests over decades, with
+recorded delisting returns.</p>
 
 <h2>References</h2><div class="refs">
 <p>Benjamini, Y. and Hochberg, Y. (1995). Controlling the false discovery rate. <i>Journal of the Royal Statistical Society B</i>, 57(1).</p>
@@ -211,7 +236,7 @@ hypothesis to test there.</p>
 <p>Newey, W. and West, K. (1987). A simple, positive semi-definite, heteroskedasticity and autocorrelation consistent covariance matrix. <i>Econometrica</i>, 55(3).</p>
 <p>White, H. (2000). A reality check for data snooping. <i>Econometrica</i>, 68(5).</p></div>
 <h3>Data sources</h3><div class="refs">
-<p>Index membership: <a href="https://github.com/fja05680/sp500">github.com/fja05680/sp500</a> (MIT licence). Prices and corporate actions: Alpaca Market Data. Factor returns: Kenneth R. French Data Library. Price cross-check: Yahoo Finance.</p></div>
+<p>Index membership: <a href="https://github.com/fja05680/sp500">github.com/fja05680/sp500</a> (MIT licence). Prices and corporate actions: Alpaca Market Data. Factor returns: Kenneth R. French Data Library. Price cross-checks: Yahoo Finance and <a href="https://github.com/Johnbrick123/sp500-data">sp500-data</a>, which also supplied the 2010 to 2016 stock prices (Yahoo, Tiingo and Quandl WIKI rows only).</p></div>
 </body></html>"""
 
 if __name__ == "__main__":

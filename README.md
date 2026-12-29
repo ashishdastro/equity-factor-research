@@ -13,6 +13,9 @@ designs](docs/robustness_results.md). The [holdout test](docs/holdout_results.md
 2026 data, run once, confirms it. Design choices are fixed in
 [preregistration](docs/preregistration.md).
 
+**Longer history:** on published portfolios from 1963 to 2017, [momentum is significant](docs/long_history_results.md) before costs, but not after estimated costs or
+since its publication. Low volatility and reversal are not significant.
+
 ```bash
 pip install -e ".[dev]"
 pytest

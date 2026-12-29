@@ -1,7 +1,8 @@
 # Do the three signals predict returns?
 
 Development period only: 83 monthly signals, 2017-01-31 to 2023-11-30. The definitions and tests were
-[committed](preregistration.md) before any factor was computed, and nothing was changed afterwards. The holdout is still sealed.
+[committed](preregistration.md) before any factor was computed, and the tests have not changed since. Numbers include the
+[data corrections](data_audit.md) of 2026-12-29, which changed no conclusion.
 
 ## Answer
 
@@ -13,8 +14,8 @@ do not exist: seven years is too short to detect effects of the size usually rep
 | Primary test | Mean IC | t | p | Holm-adjusted p | Months positive |
 |---|---|---|---|---|---|
 | Momentum | -0.003 | -0.17 | 0.86 | 1.00 | 49% |
-| Low volatility | -0.001 | -0.02 | 0.98 | 1.00 | 51% |
-| Reversal | +0.019 | 1.09 | 0.28 | 0.83 | 54% |
+| Low volatility | 0.000 | -0.01 | 0.99 | 1.00 | 52% |
+| Reversal | +0.019 | 1.09 | 0.28 | 0.84 | 54% |
 
 IC is the rank correlation across stocks between a signal and the next month's return.
 
@@ -27,10 +28,10 @@ reversal to be found significant 80% of the time, before correcting for three te
 
 None of the 11 passes the Benjamini-Hochberg correction; the smallest adjusted p is 0.71.
 
-- **Low volatility** has its best result after adjusting for market beta (IC +0.037, unadjusted p = 0.10). That is the direction theory
+- **Low volatility** has its best result after adjusting for market beta (IC +0.038, unadjusted p = 0.09). That is the direction theory
   predicts, since the claim is about return per unit of risk, but it is not significant.
 - **Reversal** is unchanged when trading starts a day later (IC +0.022), so closing-price noise does not explain it.
-- **Combining the signals does not help**: IC +0.003, and top minus bottom decile -0.16% a month.
+- **Combining the signals does not help**: IC +0.003, and top minus bottom decile -0.14% a month.
 
 ## Decile returns
 
@@ -38,9 +39,9 @@ None of the 11 passes the Benjamini-Hochberg correction; the smallest adjusted p
 
 | Top minus bottom decile, per month | Mean | t |
 |---|---|---|
-| Momentum | -0.19% | -0.30 |
-| Low volatility | -0.44% | -0.57 |
-| Reversal | +0.29% | 0.63 |
+| Momentum | -0.18% | -0.29 |
+| Low volatility | -0.45% | -0.57 |
+| Reversal | +0.29% | 0.62 |
 
 These are before trading costs.
 
