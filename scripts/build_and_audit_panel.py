@@ -10,7 +10,7 @@ from efr.config import HOLDOUT_START, PROCESSED, RAW, REFERENCE
 from efr.data.alpaca import fetch_bars, request_plan
 from efr.data.audit import spell_coverage
 from efr.data.membership import load_intervals
-from efr.data.panel import assign_ids, build_panel, corrected_returns, load_spells
+from efr.data.panel import assign_ids, build_panel, corrected_returns, load_spells, use_second_source
 
 
 def load_events(end):
@@ -21,11 +21,26 @@ def load_events(end):
     auto = pd.DataFrame({"date": s["ex_date"], "old_ticker": s["source_symbol"], "new_ticker": s["source_symbol"], "shares": 1.0,
                          "children": s["new_symbol"].str.replace(r"\.WI$", "", regex=True) + ":" + (s["new_rate"] / s["source_rate"]).astype(str),
                          "cash": 0.0, "note": "from Alpaca"})
-    # AIV's December 2020 spin-off is excluded: AIV also changed share count that day, and Alpaca's figure matches Yahoo's
-    auto = auto[~auto["old_ticker"].isin(["AIV"])]
     e = pd.concat([e, auto]).drop_duplicates(["date", "old_ticker"])
     e["date"] = pd.to_datetime(e["date"])
     return e[e["date"] <= end]
+
+
+def yahoo_returns():
+    """Daily total returns from the Yahoo audit's cache, only for spells where Yahoo has the right company."""
+    s = pd.read_csv(PROCESSED / "yahoo_spells.csv", parse_dates=["start_date", "end_date"])
+    out = []
+    # DuPont de Nemours is Yahoo's DD from June 2019; before that the ticker was the old DuPont
+    use = s["name_ok"].eq(True) | ((s["symbol"] == "DD") & s["end_date"].isna())
+    for r in s[use].itertuples():
+        f = RAW / "yahoo" / f"{r.symbol}.parquet"
+        # Yahoo's JCI history before September 2016 is Tyco's, which became the merged company
+        start = pd.Timestamp("2016-09-07") if r.ticker == "JCI" else max(r.start_date, pd.Timestamp("2016-01-05"))
+        if f.exists():
+            b = pd.read_parquet(f).sort_values("date")
+            b = b.assign(ticker=r.ticker, other_ret=b["adj_close"].pct_change())
+            out.append(b[(b["date"] >= start) & (pd.isna(r.end_date) | (b["date"] < r.end_date))][["ticker", "date", "other_ret"]])
+    return pd.concat(out).dropna().drop_duplicates(["ticker", "date"])
 
 
 def main(end):
@@ -44,6 +59,10 @@ def main(end):
     events = load_events(end)
     kids = sorted({c.split(":")[0] for s in events["children"] for c in s.split(";") if c})
     panel, log = corrected_returns(panel, events, fetch_bars(kids, "raw", "-", end))
+    reviewed = {(t, d) for d, a, b in zip(events["date"], events["old_ticker"], events["new_ticker"]) for t in (a, b)}
+    panel, swaps = use_second_source(panel, yahoo_returns(), reviewed)
+    swaps.to_csv(PROCESSED / "second_source_log.csv", index=False)
+    print("returns taken from the second source, by year:", swaps.groupby(swaps["date"].dt.year).size().to_dict())
     log["changed"] = (log["ret"] - log["vendor_ret"]).abs() > 0.02
     log.to_csv(PROCESSED / "return_events_log.csv", index=False)
     dev = log["date"] < HOLDOUT_START

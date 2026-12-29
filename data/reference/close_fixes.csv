@@ -1,2 +1,20 @@
 ticker,date,vendor_close,close,note
 JWN,2018-03-26,64.13,47.08,Vendor open and close are about 38% above the days either side; replaced with the next day's open
+ADS,2020-03-09,65.83,63.02,Second vendor close; ours is off for this day only
+AGN,2020-03-16,172.08,164.7,Second vendor close; ours is off for this day only
+CHK,2016-02-08,2.21,2.04,Second vendor close; ours is off for this day only
+DFS,2020-03-12,48.84,44.89,Second vendor close; ours is off for this day only
+DRE,2020-03-18,27.97,29.11,Second vendor close; ours is off for this day only
+ESV,2016-01-06,13.98,13.5,Second vendor close; ours is off for this day only
+GGP,2016-01-28,28.3,27.56,Second vendor close; ours is off for this day only
+INFO,2020-03-09,63.46,60.68,Second vendor close; ours is off for this day only
+LVLT,2017-08-01,58.95,57.38,Second vendor close; ours is off for this day only
+MNK,2017-01-18,45.46,46.53,Second vendor close; ours is off for this day only
+MRO,2020-03-09,4.08,3.63,Second vendor close; ours is off for this day only
+MRO,2020-03-12,3.8,3.98,Second vendor close; ours is off for this day only
+POM,2016-03-23,22.63,26.93,Second vendor close; ours misses the jump on merger approval
+PXD,2020-03-09,70.4,66.31,Second vendor close; ours is off for this day only
+TWTR,2020-03-09,31.52,32.46,Second vendor close; ours is off for this day only
+TWTR,2020-03-12,28.45,26.78,Second vendor close; ours is off for this day only
+TWTR,2020-03-16,26.21,24.04,Second vendor close; ours is off for this day only
+WRK,2020-03-12,23.84,22.08,Second vendor close; ours is off for this day only

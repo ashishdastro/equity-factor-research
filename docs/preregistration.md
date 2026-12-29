@@ -140,3 +140,15 @@ primary; the combination and the 8 equal-weighted portfolios as secondary. It wi
 - Secondary, Benjamini-Hochberg across nine: IC of the combination, and the 8 equal-weighted portfolios after costs.
 - The script was rehearsed on 2022-2023 development data first and had to reproduce the known monthly ICs.
 - The result is reported whatever it is. No second run with different settings will be reported as a holdout result.
+
+## Data correction after publication, written before any rerun (2026-12-29)
+
+A comparison with an independent dataset ([sp500-data](https://github.com/Johnbrick123/sp500-data)) found errors in our returns: three missed
+spin-offs (Yum China, Citrix GoTo, Starwood Vistana), several wrong or doubled dividends, and closes that were off for single days,
+mostly in March 2020. The fix is a rule, not a list of favourable changes:
+
+- 12 more events are entered in `return_events.csv` and 18 closes in `close_fixes.csv`.
+- Where Yahoo has the same company and its daily return differs from ours by more than 0.5 percentage points, Yahoo's is used.
+
+Every test is then rerun with no change to its definition, on development and holdout, and the new numbers replace the old ones whatever
+they show. The size of each change is reported.

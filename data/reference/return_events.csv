@@ -45,3 +45,15 @@ date,old_ticker,new_ticker,shares,children,cash,note
 2016-04-08,UA,UA,1,UA.C:1,0,Class C stock dividend
 2022-12-15,FBHS,FBIN,1,MBC:1,0,MasterBrand spin-off; parent renamed
 2026-06-29,HON,HON,0.5,HONA:0.5,0,Honeywell Aerospace spin-off with a 1-for-2 reverse split; found after the holdout was opened
+2016-01-27,F,F,1,,0.40,Regular and special dividend; vendor missed the special
+2016-05-13,HOT,HOT,1,IILG:0.4309,0,Vistana spin-off merged into ILG (ratio from Starwood 8-K)
+2016-11-01,YUM,YUM,1,YUMC:1,0,Yum China spin-off
+2017-02-01,CTXS,CTXS,1,LOGM:0.1718,0,GoTo spin-off merged into LogMeIn
+2019-02-21,AIV,AIV,1,,0.79,Special dividend partly in shares with a matching reverse split; net amount as in Yahoo
+2020-04-07,GPS,GPS,1,,0,Vendor applied a dividend that was not paid on this date
+2020-08-28,CTL,CTL,1,,0.25,Vendor missed the quarterly dividend
+2020-12-14,SLG,SLG,1,,2.00,Vendor counted the dividend twice
+2020-12-15,AIV,AIV,1,AIRC:1,0,Apartment Income REIT spin-off
+2024-07-08,WRK,SW,1,,5.00,Smurfit Westrock merger: one new share and $5 cash
+2025-05-30,DD,DD,1,,0.41,Vendor counted the dividend twice
+2025-09-02,TDG,TDG,1,,90.00,Vendor counted the special dividend twice

@@ -80,3 +80,15 @@ def corrected_returns(panel: pd.DataFrame, events: pd.DataFrame, children: dict[
     out["vendor_ret"] = [p["ret"].get(r) if r is not None else None for r in out["row"]]
     p.loc[done["row"].astype(int), "ret"] = done["ret"].to_numpy()
     return p.sort_values(["security_id", "date"]).reset_index(drop=True), out.drop(columns="row")
+
+
+def use_second_source(panel: pd.DataFrame, other: pd.DataFrame, reviewed: set, limit: float = 0.005) -> tuple[pd.DataFrame, pd.DataFrame]:
+    """Replace `ret` where a second vendor's return for the same company differs by more than `limit`.
+
+    other: ticker, date, other_ret. reviewed: (ticker, date) pairs already settled by hand, which are left alone.
+    """
+    p = panel.merge(other, on=["ticker", "date"], how="left", validate="many_to_one")
+    swap = ((p["ret"] - p["other_ret"]).abs() > limit) & ~pd.Series(list(zip(p["ticker"], p["date"])), index=p.index).isin(reviewed)
+    log = p.loc[swap, ["date", "ticker", "ret", "other_ret"]].rename(columns={"ret": "before", "other_ret": "after"})
+    p.loc[swap, "ret"] = p.loc[swap, "other_ret"]
+    return p.drop(columns="other_ret"), log.reset_index(drop=True)
