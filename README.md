@@ -3,7 +3,7 @@
 Do momentum, low volatility and short-term reversal predict US stock returns once survivorship bias, look-ahead bias,
 trading costs and multiple testing are handled?
 
-**[Read the research report (PDF)](report/factor_research_report.pdf)**
+**[Read the research report (PDF)](report/factor_research_report.pdf)**, or [step through the main results in a notebook](notebooks/main_results.ipynb), which runs without price data.
 
 **Status:** all tests are done. The dataset passes the [data audit](docs/data_audit.md) with stated limits. In the 2017 to
 2023 development period, [none of the three signals](docs/factor_results.md) is statistically distinguishable from zero, and the sample

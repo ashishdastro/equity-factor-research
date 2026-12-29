@@ -12,6 +12,7 @@ dependencies = ["pandas>=2.2", "numpy", "scipy", "statsmodels", "scikit-learn", 
 [project.optional-dependencies]
 dev = ["pytest"]
 report = ["weasyprint"]
+notebook = ["jupyter"]
 
 [tool.setuptools.packages.find]
 where = ["src"]
