@@ -1,0 +1,114 @@
+ticker,company,yahoo_symbol,yahoo_name,same_company,note
+ABC,AmerisourceBergen,COR,"Cencora, Inc.",yes,renamed or restyled
+AIT,Ameritech,AIT,"Applied Industrial Technologies, Inc.",no,symbol reused
+ALD,AlliedSignal,HON,Honeywell International Inc.,yes,renamed or restyled
+AN,Amoco,AN,"AutoNation, Inc.",no,symbol reused by AutoNation
+ANTM,Anthem,ELV,"Elevance Health, Inc.",yes,renamed or restyled
+APA,Apache,APA,APA Corporation,yes,renamed or restyled
+ARNC,Arconic,HWM,Howmet Aerospace Inc.,yes,renamed or restyled
+ASD,American Standard Companies,TT,Trane Technologies plc,no,became the Trane acquired in 2008
+ATH,Anthem,ELV,"Elevance Health, Inc.",yes,renamed or restyled
+ATI,Allegheny Technologies,ATI,ATI Inc.,yes,renamed or restyled
+AVGO,Avago Technologies,AVGO,Broadcom Inc.,yes,renamed or restyled
+BBK,BB&T Corporation,TFC,Truist Financial Corporation,yes,renamed or restyled
+BBT,BB&T Corporation,TFC,Truist Financial Corporation,yes,renamed or restyled
+BEL,Bell Atlantic,VZ,Verizon Communications Inc.,yes,renamed or restyled
+BK,BNY,BNY,The Bank of New York Mellon Corporation,yes,renamed or restyled
+BMS,Bemis,AMCR,Amcor plc,no,acquired by Amcor
+BNY,BNY,BNY,The Bank of New York Mellon Corporation,yes,renamed or restyled
+BXP,Boston Properties,BXP,"BXP, Inc.",yes,renamed or restyled
+C,Chrysler,C,Citigroup Inc.,no,symbol reused by Citigroup
+CBG,CB Richard Ellis Group,CBRE,"CBRE Group, Inc.",yes,renamed or restyled
+CBS,CBS Corporation,CBS,,no,successor chain through Skydance not established
+CCU,Clear Channel Communications,CCU,Compañía Cervecerías Unidas S.A.,no,symbol reused
+CHL,Chemical Banking,JPM,JPMorgan Chase & Co.,yes,renamed or restyled
+CME,Chicago Mercantile Exchange Holdings,CME,CME Group Inc.,yes,renamed or restyled
+CNC,Conseco,CNC,Centene Corporation,no,symbol reused by Centene
+CNX,CONSOL Energy,CNX,CNX Resources Corporation,yes,renamed or restyled
+COH,Coach,TPR,"Tapestry, Inc.",yes,renamed or restyled
+CPWR,Compuware,CPWR,Ocean Thermal Energy Corporation,no,symbol reused
+CSR,Central and South West,CSR,Centerspace,no,symbol reused
+CTL,CenturyTel,LUMN,"Lumen Technologies, Inc.",yes,renamed or restyled
+DD,DuPont,DD,"DuPont de Nemours, Inc.",no,DD can hold only one of Dow and DuPont before 2017; not established which
+DH,Dayton Hudson,TGT,Target Corporation,yes,renamed or restyled
+DLPH,Delphi Automotive,APTV,Aptiv PLC,yes,renamed or restyled
+DNB,Dun & Bradstreet,MCO,Moody's Corporation,yes,renamed or restyled
+DOW,The Dow Chemical Company,DD,"DuPont de Nemours, Inc.",no,DD can hold only one of Dow and DuPont before 2017; not established which
+DWD,"Dean Witter, Discover & Co.",MS,Morgan Stanley,yes,renamed or restyled
+DWDP,DowDuPont,DD,"DuPont de Nemours, Inc.",yes,renamed or restyled
+EGG,EG&G,RVTY,"Revvity, Inc.",yes,renamed or restyled
+EP,El Paso Corporation,EP,Empire Petroleum Corporation,no,symbol reused
+EPG,El Paso Energy,EP,Empire Petroleum Corporation,no,final symbol EP reused
+FB,Facebook,META,"Meta Platforms, Inc.",yes,renamed or restyled
+FBS,First Bank System,USB,U.S. Bancorp,no,same company as the pre-2001 U.S. Bancorp
+FCN,First Chicago NBD,FCN,"FTI Consulting, Inc.",no,symbol reused
+FD,Federated Department Stores,M,"Macy's, Inc.",yes,renamed or restyled
+FLT,FleetCor Technologies,CPAY,"Corpay, Inc.",yes,renamed or restyled
+FPL,FPL Group,NEE,"NextEra Energy, Inc.",yes,renamed or restyled
+FSR,Firstar,USB,U.S. Bancorp,yes,renamed or restyled
+GAP,Great Atlantic & Pacific Tea,GAP,"The Gap, Inc.",no,symbol reused by The Gap
+GENZ,Genzyme,GENZ,VanEck Digital Native Economy ETF,no,symbol reused by an ETF
+GIC,General Instrument,GIC,Global Industrial Company,no,symbol reused
+GOOG,Google,GOOG,Alphabet Inc.,yes,renamed or restyled
+GOOGL,Google (Class A),GOOGL,Alphabet Inc.,yes,renamed or restyled
+HCN,Health Care REIT,WELL,Welltower Inc.,yes,renamed or restyled
+HCP,HCP Inc.,DOC,"Healthpeak Properties, Inc.",yes,renamed or restyled
+HOU,Houston Industries,CNP,"CenterPoint Energy, Inc.",yes,renamed or restyled
+HPQ,Hewlett-Packard,HPQ,HP Inc.,yes,renamed or restyled
+HWP,Hewlett-Packard,HPQ,HP Inc.,yes,renamed or restyled
+IBM,IBM,IBM,International Business Machines Corporation,yes,renamed or restyled
+IR,Ingersoll-Rand,IR,Ingersoll Rand Inc.,no,became Trane Technologies in 2020; IR is now the former Gardner Denver
+ITT,ITT Corporation,ITT,ITT Inc.,no,acquired by Starwood in 1998; today's ITT descends from ITT Industries
+KFT,Kraft Foods,MDLZ,"Mondelez International, Inc.",yes,renamed or restyled
+KG,King Pharmaceuticals,KG,Kestrel Group Ltd,no,symbol reused
+KORS,Michael Kors,CPRI,Capri Holdings Limited,yes,renamed or restyled
+LB,L Brands,BBWI,"Bath & Body Works, Inc.",yes,renamed or restyled
+LH,Laboratory Corp. of America,LH,Labcorp Holdings Inc.,yes,renamed or restyled
+LTD,L Brands,BBWI,"Bath & Body Works, Inc.",yes,renamed or restyled
+LUK,Leucadia National,JEF,Jefferies Financial Group Inc.,yes,renamed or restyled
+MCIC,MCI Communications,MCIC,"MultiCorp International, Inc.",no,symbol reused
+MD,McDonnell Douglas,MD,"Pediatrix Medical Group, Inc.",no,symbol reused
+MES,Melville,CVS,CVS Health Corporation,yes,renamed or restyled
+MHFI,McGraw Hill Financial,SPGI,S&P Global Inc.,yes,renamed or restyled
+MHP,McGraw-Hill,SPGI,S&P Global Inc.,yes,renamed or restyled
+MS,Morgan Stanley Group,MS,Morgan Stanley,no,"merged into Dean Witter, whose history MS now shows"
+MWV,MeadWestvaco,SW,Smurfit Westrock Plc,no,"merged into WestRock, later Smurfit Westrock"
+MYL,Mylan Laboratories,VTRS,Viatris Inc.,yes,renamed or restyled
+NB,NationsBank,BAC,Bank of America Corporation,yes,renamed or restyled
+NLOK,NortonLifeLock,GEN,Gen Digital Inc.,yes,renamed or restyled
+NLV,NextLevel Systems,GIC,Global Industrial Company,no,final symbol GIC reused
+NOB,Norwest,WFC,Wells Fargo & Company,yes,renamed or restyled
+NOV,National Oilwell Varco,NOV,NOV Inc.,yes,renamed or restyled
+NSP,Northern States Power,XEL,Xcel Energy Inc.,yes,renamed or restyled
+NTAP,Network Appliance,NTAP,"NetApp, Inc.",yes,renamed or restyled
+NU,Northeast Utilities,ES,Eversource Energy,yes,renamed or restyled
+OI,Owens-Illinois,OI,"O-I Glass, Inc.",yes,renamed or restyled
+P,Phillips Petroleum,COP,ConocoPhillips,yes,renamed or restyled
+PARA,Paramount Global,SKYD,Skydance Corporation,no,successor chain through Skydance not established
+PCG,Pacific Gas & Electric Company,PCG,PG&E Corporation,yes,renamed or restyled
+PCLN,Priceline.com,BKNG,Booking Holdings Inc.,yes,renamed or restyled
+PE,PECO Energy,EXC,Exelon Corporation,yes,renamed or restyled
+PKI,PerkinElmer,RVTY,"Revvity, Inc.",yes,renamed or restyled
+Q,Quintiles IMS Holdings,IQV,IQVIA Holdings Inc.,yes,renamed or restyled
+RTX,Raytheon Technologies,RTX,RTX Corporation,yes,renamed or restyled
+SBC,SBC Communications,T,AT&T Inc.,yes,renamed or restyled
+SCE,SCEcorp,EIX,Edison International,yes,renamed or restyled
+SII,Smith International,SII,Sprott Inc.,no,symbol reused by Sprott
+SLB,Schlumberger,SLB,SLB N.V.,yes,renamed or restyled
+SNT,Sonat,SNT,Senstar Technologies Corporation,no,symbol reused
+SYMC,Symantec,GEN,Gen Digital Inc.,yes,renamed or restyled
+T,AT&T Corp.,T,AT&T Inc.,no,"acquired by SBC, whose history T now shows"
+TEL,Tyco Electronics,TEL,TE Connectivity plc,yes,renamed or restyled
+TMK,Torchmark,GL,Globe Life Inc.,yes,renamed or restyled
+TRV,Travelers Group,C,Citigroup Inc.,yes,renamed or restyled
+TT,Trane,TT,Trane Technologies plc,no,acquired by Ingersoll-Rand in 2008
+TYC,Tyco International,TYC,,no,2016 merger with Johnson Controls; history not established
+USB,U.S. Bancorp,USB,U.S. Bancorp,no,"acquired by Firstar, which took the name; history not established"
+UTX,United Technologies,RTX,RTX Corporation,yes,renamed or restyled
+VFC,VF Corporation,VFC,V.F. Corporation,yes,renamed or restyled
+VIAC,ViacomCBS,SKYD,Skydance Corporation,no,successor chain through Skydance not established
+WAB,Wabtec,WAB,Westinghouse Air Brake Technologies Corporation,yes,renamed or restyled
+WAMU,Washington Mutual,WM,"Waste Management, Inc.",no,final symbol WM reused by Waste Management
+WM,Washington Mutual,WM,"Waste Management, Inc.",no,symbol reused by Waste Management
+WPO,The Washington Post Company,GHC,Graham Holdings Company,yes,renamed or restyled
+YUM,Tricon Global Restaurants,YUM,"Yum! Brands, Inc.",yes,renamed or restyled
