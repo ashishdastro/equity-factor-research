@@ -130,3 +130,13 @@ bootstrap samples with an average block of 3 months, one-sided.
 
 **Holdout test, fixed now.** One run, 2024-01-01 to 2026-12-24, on the original specification only: mean IC for the three signals (Holm) as
 primary; the combination and the 8 equal-weighted portfolios as secondary. It will be opened once, whatever the results here.
+
+## Holdout run details, written before opening it (2026-12-29)
+
+- The project owner approved opening the holdout once.
+- Signals from 2023-12-29 to 2026-11-30 give 36 forward months. The last one is partial and ends with the data, on 2026-12-24.
+- Portfolios trade from 2024-01-02 with the same rules, costs and exit treatment as in development.
+- Primary: mean IC of momentum, low volatility and reversal, Newey-West errors with 3 lags, Holm correction across three.
+- Secondary, Benjamini-Hochberg across nine: IC of the combination, and the 8 equal-weighted portfolios after costs.
+- The script was rehearsed on 2022-2023 development data first and had to reproduce the known monthly ICs.
+- The result is reported whatever it is. No second run with different settings will be reported as a holdout result.
