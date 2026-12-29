@@ -34,13 +34,15 @@ def yahoo_returns():
     use = s["name_ok"].eq(True) | ((s["symbol"] == "DD") & s["end_date"].isna())
     for r in s[use].itertuples():
         f = RAW / "yahoo" / f"{r.symbol}.parquet"
-        # Yahoo's JCI history before September 2016 is Tyco's, which became the merged company
-        start = pd.Timestamp("2016-09-07") if r.ticker == "JCI" else max(r.start_date, pd.Timestamp("2016-01-05"))
+        start = max(r.start_date, pd.Timestamp("2016-01-05"))
         if f.exists():
             b = pd.read_parquet(f).sort_values("date")
             b = b.assign(ticker=r.ticker, other_ret=b["adj_close"].pct_change())
             out.append(b[(b["date"] >= start) & (pd.isna(r.end_date) | (b["date"] < r.end_date))][["ticker", "date", "other_ret"]])
-    return pd.concat(out).dropna().drop_duplicates(["ticker", "date"])
+    y = pd.concat(out).dropna().drop_duplicates(["ticker", "date"])
+    for x in pd.read_csv(REFERENCE / "second_source_exceptions.csv", parse_dates=["start_date", "end_date"]).itertuples():
+        y = y[~((y["ticker"] == x.ticker) & y["date"].between(x.start_date, x.end_date))]
+    return y
 
 
 def main(end):

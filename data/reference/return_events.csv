@@ -23,7 +23,8 @@ date,old_ticker,new_ticker,shares,children,cash,note
 2018-10-01,HON,HON,1,GTX:0.1,0,Garrett spin-off
 2018-10-29,HON,HON,1,REZI:0.166667,0,Resideo spin-off
 2018-11-13,EQT,EQT,1,ETRN:0.8,0,Equitrans spin-off
-2019-02-25,GE,GE,1,WAB:0.005371,0,Wabtec distribution
+2019-02-25,GE,GE,1,,0,Vendor booked the Wabtec distribution one day early
+2019-02-26,GE,GE,1,WAB:0.005371,0,Wabtec distribution
 2019-03-04,FMC,FMC,1,LTHM:0.935301,0,Livent spin-off
 2019-03-19,FOXA,TFCFA,0.736817,FOXA:0.333333,0,Fox Corporation distribution before the Disney merger
 2019-03-19,FOX,TFCF,0.736817,FOX:0.333333,0,Fox Corporation distribution before the Disney merger

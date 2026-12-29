@@ -1,0 +1,6 @@
+ticker,start_date,end_date,reason
+JCI,2016-01-01,2016-09-06,"Yahoo's history is Tyco's, the company that kept the merged listing"
+UA,2016-01-01,2016-12-06,Yahoo's UA is Class C; the index's UA was Class A until December 2016
+CCI,2020-07-31,2020-08-03,Yahoo repeats the previous close
+PEAK,2019-11-05,2019-11-06,Yahoo repeats the previous close
+FOXA,2019-03-13,2019-03-13,Yahoo's first days include when-issued trading in the new company

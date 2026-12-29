@@ -147,8 +147,43 @@ A comparison with an independent dataset ([sp500-data](https://github.com/Johnbr
 spin-offs (Yum China, Citrix GoTo, Starwood Vistana), several wrong or doubled dividends, and closes that were off for single days,
 mostly in March 2020. The fix is a rule, not a list of favourable changes:
 
-- 12 more events are entered in `return_events.csv` and 18 closes in `close_fixes.csv`.
-- Where Yahoo has the same company and its daily return differs from ours by more than 0.5 percentage points, Yahoo's is used.
+- 13 more events are entered in `return_events.csv` and 19 closes in `close_fixes.csv`.
+- Where Yahoo has the same company and its daily return differs from ours by more than 0.5 percentage points, Yahoo's is used. Five exceptions where Yahoo itself is wrong are in
+  `second_source_exceptions.csv`.
 
 Every test is then rerun with no change to its definition, on development and holdout, and the new numbers replace the old ones whatever
 they show. The size of each change is reported.
+
+## Longer history, fixed before any of it was computed (2026-12-29)
+
+The project owner asked for a longer history. Everything above had been seen: nothing was significant. Two sources are used. Neither can
+be called unseen in the way the holdout was, because these effects were discovered on data from these years. That is a known bias
+in favour of the signals, and the results must be read with it in mind.
+
+**What is not used.** The suggested [sp500-data](https://github.com/Johnbrick123/sp500-data) starts in 1970, but its prices before 1996 and
+many departed companies until about 2010 are copied from CRSP, a licensed database. CRSP's
+[terms](https://www.crsp.org/policies-statements/) ask non-subscribers to get permission first. Those rows are removed before anything is computed.
+
+**A. Published portfolios, 1963 to 2026.** Ken French publishes returns of portfolios sorted on these signals, built from CRSP and free to use.
+We use the largest of his five size groups, value weighted, and take the top fifth minus the bottom fifth:
+
+- momentum on returns from month t-12 to t-2; reversal on the previous month's return, losers minus winners; low volatility as low minus high variance
+  over 60 days (our own signal uses 252 days).
+- *Primary (3 tests, Holm):* mean monthly spread from July 1963 to January 2017, the months before our own sample begins.
+- *Regimes (3 tests, Holm):* the pattern suggested by 2017 to 2023, on the same earlier months. Expected signs: momentum lower in volatile markets, reversal
+  higher in volatile markets, reversal lower in rising markets. States are defined as before, from the French market return: 63-day
+  volatility against its median over all earlier days, and level against the 200-day average, both at the end of the previous month.
+- *Secondary (15 tests, Benjamini-Hochberg):* market-adjusted alpha of each spread (3); the equal average of the three (1); each spread after its
+  main publication, from April 1993 for momentum, August 1990 for reversal and March 2006 for low volatility, to January 2017 (3); each spread after the
+  yearly trading and borrowing cost of our own long-short portfolio (3); each spread from February 2017 to the end of the file (3); momentum
+  and reversal from the start of the files to June 1963 (2).
+- *Check:* correlation with our own decile spreads over the shared months.
+
+**B. Individual stocks, 2010 to 2016.** sp500-data without its CRSP rows. The start year is set by a coverage rule: the first year from which at least 95% of
+member-days are priced from other sources in every year. That gives signals from 2009-12-31 to 2016-12-30, 85 months, ending where our own sample
+begins. Prices come from Yahoo, Tiingo and Quandl's WIKI file, as collected by that dataset.
+
+- Signals, timing, costs and tests are exactly those of the holdout run: three mean ICs as primary (Holm), nine secondary tests (Benjamini-Hochberg).
+- Days carried forward without a trade count as missing. A stock whose prices stop returns 0% after its last price.
+- The missing stocks are companies that later left the index, so some survivorship bias remains. Its size is reported as the share of member-days missing.
+- Mean IC over all 204 months from three sources is descriptive.
