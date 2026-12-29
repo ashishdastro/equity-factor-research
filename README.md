@@ -41,3 +41,5 @@ python scripts/build_exits.py 2026-12-24
 | `data/reference/` | Pinned membership data (MIT, see licence file) and identity review |
 
 Downloaded prices are not committed.
+
+Ashish Mishra: [US Chess profile](https://ratings.uschess.org/player/16280074)
