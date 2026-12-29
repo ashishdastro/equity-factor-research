@@ -58,3 +58,38 @@ total return. Two-sided t-test with Newey-West errors, 3 lags. Holm correction a
 between signals, and month-to-month change in the top decile.
 
 **No parameter will be changed after seeing these results.** Alternative lookbacks belong to the robustness stage and add to the count.
+
+## Portfolio backtests, fixed before any portfolio was run (2026-12-29)
+
+The factor tests had already been seen when this was written: no signal was significant. Nothing below was chosen to change that.
+
+**Portfolios.** For momentum, low volatility, reversal and the equal average of the three z-scores:
+
+- *Long-only:* the top decile, fully invested.
+- *Long-short:* 100% long the top decile, 100% short the bottom decile. Interest on cash is not counted, so its return is comparable to
+  an excess return.
+- *Weights:* equal, or proportional to 1 / trailing 252-day volatility.
+
+*Weekly extension:* reversal on the past five trading days, rebalanced weekly, equal weighted.
+
+**Timing.** The signal uses the month-end close. Trades happen at the next trading day's close, and returns start after that. Weights
+drift between rebalances. The backtest ends on the last trading day of 2023.
+
+**Costs (base case).** 10 basis points of value traded, each way, for spread, commission and slippage. Shorts pay 0.50% a year to
+borrow. These are assumptions, not measurements. Results are also shown at 0, 5 and 20 basis points, with the break-even cost.
+
+**Exits.** As fixed earlier: failures lose 100% after the last close, with a -50% version shown.
+
+**Primary tests: 8, equal weighted, net of base costs, Holm correction.** Four signals times:
+
+- long-only: mean monthly return minus the equal-weighted return of all index members;
+- long-short: mean monthly return.
+
+The equal-weighted universe is held to the same timing and costs. SPY is reported next to it because it is what an investor could buy,
+but it is weighted by company size, so beating or trailing it mixes signal and size effects.
+
+**Secondary family (Benjamini-Hochberg):** the 8 volatility-weighted versions and the 2 weekly versions.
+
+**Descriptive:** Sharpe ratio, volatility, drawdown, turnover, market beta, regression on Ken French's market, size, value, momentum and
+short-term reversal factors, and sector weights. Sectors are today's labels for companies still in the index, because free
+point-in-time sectors were not available; the share of weight covered is reported.

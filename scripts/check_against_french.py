@@ -25,9 +25,10 @@ def read(name):
     return d[d.index < HOLDOUT_START.to_period("M")] / 100
 
 
-s = pd.read_csv(ROOT / "results/factors/spread_monthly.csv", index_col=0, parse_dates=True)
-s.index = s.index.to_period("M") + 1        # a signal at the end of month t earns the return of month t+1
-f = pd.concat([read("F-F_Momentum_Factor"), read("F-F_ST_Reversal_Factor"), read("F-F_Research_Data_Factors")], axis=1).reindex(s.index)
-print("French columns:", list(f.columns), "| months:", len(f.dropna()))
-for ours, theirs in (("momentum", "Mom"), ("reversal", "ST_Rev"), ("low_volatility", "Mkt-RF")):
-    print(f"{ours} vs {theirs}: correlation {s[ours].corr(f[theirs]):.2f} | our mean {s[ours].mean():.4f} | French mean {f[theirs].mean():.4f}")
+if __name__ == "__main__":
+    s = pd.read_csv(ROOT / "results/factors/spread_monthly.csv", index_col=0, parse_dates=True)
+    s.index = s.index.to_period("M") + 1        # a signal at the end of month t earns the return of month t+1
+    f = pd.concat([read("F-F_Momentum_Factor"), read("F-F_ST_Reversal_Factor"), read("F-F_Research_Data_Factors")], axis=1).reindex(s.index)
+    print("French columns:", list(f.columns), "| months:", len(f.dropna()))
+    for ours, theirs in (("momentum", "Mom"), ("reversal", "ST_Rev"), ("low_volatility", "Mkt-RF")):
+        print(f"{ours} vs {theirs}: correlation {s[ours].corr(f[theirs]):.2f} | our mean {s[ours].mean():.4f} | French mean {f[theirs].mean():.4f}")
